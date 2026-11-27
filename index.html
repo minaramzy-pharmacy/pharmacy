@@ -63,7 +63,7 @@ async function start(){
   if(!D.user)D.user=(data.session.user.email||'').split('@')[0];
   if(await loadAll()){$('#st').innerHTML='مسجل الدخول: '+esc(data.session.user.email)+' - <a href="#" onclick="logout();return false">خروج</a>';render()}
   else showLogin('تعذر تحميل البيانات')}
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const f=n=>(+n||0).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
 const sum=(a,g)=>a.reduce((s,x)=>s+(+g(x)||0),0);
 const nm=c=>(D.codes.find(x=>x.code==c)||{}).name||'';
